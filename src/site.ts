@@ -1,12 +1,12 @@
 import { readSitemaps } from './crawl.ts';
 import { add, newReport, type Report } from './findings.ts';
-import { fetchUrl, parseUrl } from './net.ts';
+import { fetchUrl, parseUrl, type Fetched } from './net.ts';
 import { analyzePage, loadRobots, sameUrl, type PageData } from './page.ts';
 import { blockedBy } from './robots.ts';
 
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-function shingles(text: string): Set<string> {
+export function shingles(text: string): Set<string> {
   const words = text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
   const set = new Set<string>();
   for (let i = 0; i + 5 <= words.length; i++) set.add(words.slice(i, i + 5).join(' '));
@@ -40,7 +40,11 @@ export function comparePages(pages: PageData[], report: Report): void {
   for (const [, detail] of pairs.sort((a, b) => b[0] - a[0]).slice(0, 15)) add(report, 'near-duplicate', report.target, detail);
 }
 
-export async function auditSite(input: string, limit = 25): Promise<Report> {
+export async function auditSite(
+  input: string,
+  limit = 25,
+  inspect?: (response: Fetched, report: Report) => void,
+): Promise<Report> {
   const start = await fetchUrl(parseUrl(input).href);
   const origin = new URL(start.url).origin;
   const report = newReport('Site audit', origin);
@@ -74,6 +78,7 @@ export async function auditSite(input: string, limit = 25): Promise<Report> {
       const single = newReport('Page', response.url);
       const data = analyzePage(response, single, robots);
       report.findings.push(...single.findings.filter((f) => f.rule !== 'sitemap-missing'));
+      inspect?.(response, report);
       if (response.status === 200 && !data.noindex && !pages.some((p) => sameUrl(p.url, data.url))) pages.push(data);
       // Without a sitemap, discover pages from links instead.
       if (crawl) queue.push(...data.links.filter((l) => new URL(l).origin === origin && !blockedBy(robots, l, 'groundseo')));

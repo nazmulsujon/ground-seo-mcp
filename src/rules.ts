@@ -137,6 +137,26 @@ export const RULES = {
     'Sets of similar pages made for similar searches (for example one per city) can be doorway abuse.',
     'Give each page real content of its own, or merge them.'),
 
+  // Spam policy signals
+  'spam-hidden': rule('observation', 'Hidden text or links', `${S}/essentials/spam-policies`,
+    'Content hidden from people but readable by crawlers breaks the spam policies. Menus, tabs and screen-reader text are fine.',
+    'Show the content or delete it. If you did not add it, check for a hack.'),
+  'spam-cloaking': rule('observation', 'Crawler or phone gets different text', `${S}/essentials/spam-policies`,
+    'Showing crawlers something else than people is cloaking. Rotating content can also cause this.',
+    'Compare both versions; serve the same main content to everyone.'),
+  'spam-redirect': rule('observation', 'Some visitors are sent to another site', `${S}/essentials/spam-policies`,
+    'Redirects that depend on the visitor to deceive are sneaky redirects.',
+    'Find the redirect in the server, CDN or injected scripts and remove it.'),
+  'spam-injected': rule('observation', 'Words typical of hacked pages', `${S}/essentials/spam-policies`,
+    'Injected spam content harms visitors and the site.',
+    'If the words are not yours, clean the hack, update software and check Search Console security issues.'),
+  'spam-outbound': rule('observation', 'Followed links to other sites', `${S}/essentials/spam-policies`,
+    'Paid, exchanged or widget links that pass ranking credit are link spam. Ordinary editorial links are fine.',
+    'Add rel="sponsored" or rel="nofollow" to paid or exchanged links; remove ones you do not recognise.'),
+  'spam-stuffing': rule('observation', 'Lists of numbers or terms', `${S}/essentials/spam-policies`,
+    'Lists of phone numbers or blocks of places and keywords are keyword stuffing.',
+    'Keep one clear contact line and write about the places you really serve.'),
+
   // Structured data
   'jsonld-invalid': rule('required', 'JSON-LD cannot be parsed', `${S}/appearance/structured-data/sd-policies`,
     'Broken markup is ignored.', 'Fix the JSON syntax.'),

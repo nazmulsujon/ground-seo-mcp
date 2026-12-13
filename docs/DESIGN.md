@@ -26,6 +26,7 @@ documentation. Unofficial; not affiliated with or endorsed by Google.
 | Tool | Input | Does |
 |---|---|---|
 | `audit_page` | URL | Status, redirects, robots, indexability, canonical, title, description, headings, images, links, hreflang, viewport, language, structured data |
+| `check_spam` | URL, limit | Spam policy signals, including crawler and phone requests compared with a plain one |
 | `check_crawl` | URL | robots.txt, sitemap, redirect chain, soft 404 |
 | `check_schema` | URL or JSON-LD | Required properties per rich result type, retired types, self-serving reviews |
 | `audit_site` | URL, limit | Samples sitemap URLs: duplicate titles/descriptions, near-duplicate pages (doorway risk), broken URLs |
@@ -34,7 +35,7 @@ documentation. Unofficial; not affiliated with or endorsed by Google.
 
 ## Skills (v0.1)
 
-`page-audit`, `site-audit`, `crawl-fix`, `schema-fix`, `local-seo`, `content-review`, `ai-search`,
+`page-audit`, `site-audit`, `crawl-fix`, `schema-fix`, `spam-check`, `local-seo`, `content-review`, `ai-search`,
 `google-updates`.
 
 ## Safety

@@ -7,6 +7,7 @@ import { searchGuidance } from './knowledge.ts';
 import { auditPage } from './page.ts';
 import { checkJsonLd } from './schema.ts';
 import { auditSite } from './site.ts';
+import { checkSpam } from './spam.ts';
 import { checkUpdates } from './updates.ts';
 
 export async function checkSchema(input: { url?: string; jsonld?: string }): Promise<string> {
@@ -61,6 +62,15 @@ export async function serve(): Promise<void> {
       annotations: readOnly,
     },
     ({ url, limit }) => run(async () => render(await auditSite(url, limit))),
+  );
+  server.registerTool(
+    'check_spam',
+    {
+      description: 'Look for spam policy signals: hidden text, cloaking, sneaky redirects, hacked content, keyword stuffing, outbound links, doorway-like pages.',
+      inputSchema: { url, limit: z.number().int().min(1).max(100).optional().describe('Pages to fetch (default 25)') },
+      annotations: readOnly,
+    },
+    ({ url, limit }) => run(() => checkSpam(url, limit)),
   );
   server.registerTool(
     'check_crawl',

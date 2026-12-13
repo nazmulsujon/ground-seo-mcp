@@ -21,6 +21,13 @@ before(async () => {
     if (req.url === '/sitemap.xml') return send(200, 'application/xml', `<urlset><url><loc>${origin}/</loc><priority>1</priority></url><url><loc>${origin}/old</loc></url></urlset>`);
     if (req.url === '/old') return send(301, 'text/plain', '', { location: '/' });
     if (req.url === '/to-private-network') return send(302, 'text/plain', '', { location: 'http://10.0.0.1/' });
+    if (req.url === '/spammy') {
+      const bot = /Googlebot/.test(req.headers['user-agent']);
+      const filler = (word) => Array.from({ length: 60 }, (_, i) => `${word}${i}`).join(' ');
+      return send(200, 'text/html', page(
+        `<h1>Repairs</h1><p>${filler(bot ? 'bot' : 'person')}</p><div style="display:none"><a href="https://other.example/">online casino</a></div><p>${'town, '.repeat(16)}end</p>`,
+      ));
+    }
     if (req.url === '/') return send(200, 'text/html', page(
       `<h1>Sofa repair</h1><img src="a.jpg"><a href="/private/x">here</a><a href="javascript:void(0)">Menu</a>`,
       `<meta name="robots" content="noindex"><script type="application/ld+json">{"@type":"LocalBusiness","name":"X","aggregateRating":{"@type":"AggregateRating","ratingValue":5}}</script>`,
@@ -42,7 +49,7 @@ const call = async (name, args) => (await client.callTool({ name, arguments: arg
 
 test('lists the tools', async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ['audit_page', 'audit_site', 'check_crawl', 'check_schema', 'check_updates', 'search_guidance']);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['audit_page', 'audit_site', 'check_crawl', 'check_schema', 'check_spam', 'check_updates', 'search_guidance']);
 });
 
 test('audit_page reports the planted problems', async () => {
@@ -94,4 +101,11 @@ test('every rule source is a documentation URL', async () => {
   const source = readFileSync(new URL('../src/rules.ts', import.meta.url), 'utf8');
   const paths = [...source.matchAll(/`\$\{[SC]\}\/([a-z0-9/-]+)`/g)];
   assert.ok(paths.length > 40);
+});
+
+test('check_spam flags the planted signals', async () => {
+  const report = await call('check_spam', { url: `${origin}/spammy`, limit: 1 });
+  for (const id of ['spam-hidden', 'spam-cloaking', 'spam-injected', 'spam-stuffing', 'spam-outbound']) {
+    assert.ok(report.includes(`[${id}]`), `missing ${id}`);
+  }
 });

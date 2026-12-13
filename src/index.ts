@@ -4,6 +4,7 @@ import { searchGuidance } from './knowledge.ts';
 import { auditPage } from './page.ts';
 import { checkSchema, serve } from './server.ts';
 import { auditSite } from './site.ts';
+import { checkSpam } from './spam.ts';
 import { checkUpdates } from './updates.ts';
 
 const HELP = `groundseo — SEO checks grounded in Google's documentation (unofficial)
@@ -11,6 +12,7 @@ const HELP = `groundseo — SEO checks grounded in Google's documentation (unoff
   groundseo                      start the MCP server (stdio)
   groundseo page <url>           audit one page
   groundseo site <url> [limit]   audit a sample of a site
+  groundseo spam <url> [limit]   spam policy signals
   groundseo crawl <url>          robots.txt, sitemap, redirects
   groundseo schema <url>         structured data
   groundseo search <words>       search the guidance notes
@@ -30,6 +32,8 @@ async function main(): Promise<void> {
       return console.log(render(await auditPage(target())));
     case 'site':
       return console.log(render(await auditSite(target(), Number(rest[1]) || undefined)));
+    case 'spam':
+      return console.log(await checkSpam(target(), Number(rest[1]) || undefined));
     case 'crawl':
       return console.log(render(await checkCrawl(target())));
     case 'schema':

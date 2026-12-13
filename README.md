@@ -46,6 +46,7 @@ claude mcp add groundseo -- node /path/to/groundseo/dist/groundseo.mjs
 |---|---|
 | `audit_page` | One URL: indexability, canonical, title, description, links, images, hreflang, structured data |
 | `audit_site` | A sample from the sitemap: page problems, duplicates, near-duplicate pages |
+| `check_spam` | Spam policy signals: hidden text, cloaking, redirects, hacked content, stuffing, outbound links, doorway-like pages |
 | `check_crawl` | robots.txt, sitemaps, redirects, blocked resources, soft 404 |
 | `check_schema` | A page's or a snippet's JSON-LD against the rich result rules |
 | `search_guidance` | Notes on what is required, recommended or a myth |
@@ -53,7 +54,7 @@ claude mcp add groundseo -- node /path/to/groundseo/dist/groundseo.mjs
 
 ## Skills
 
-`page-audit` · `site-audit` · `crawl-fix` · `schema-fix` · `local-seo` · `content-review` · `ai-search` · `google-updates`
+`page-audit` · `site-audit` · `crawl-fix` · `spam-check` · `schema-fix` · `local-seo` · `content-review` · `ai-search` · `google-updates`
 
 In Claude Code, for example: `/groundseo:page-audit https://example.com/services`
 
@@ -62,6 +63,7 @@ In Claude Code, for example: `/groundseo:page-audit https://example.com/services
 ```
 node dist/groundseo.mjs page https://example.com
 node dist/groundseo.mjs site https://example.com 40
+node dist/groundseo.mjs spam https://example.com
 node dist/groundseo.mjs crawl https://example.com
 node dist/groundseo.mjs schema https://example.com
 node dist/groundseo.mjs search "doorway pages"
