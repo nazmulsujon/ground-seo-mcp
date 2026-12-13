@@ -1,0 +1,14 @@
+{
+  "name": "groundseo",
+  "version": "0.1.0",
+  "description": "SEO checks and fixing workflows grounded in Google Search Central documentation (unofficial).",
+  "license": "MIT",
+  "mcpServers": {
+    "groundseo": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/groundseo.mjs"
+      ]
+    }
+  }
+}

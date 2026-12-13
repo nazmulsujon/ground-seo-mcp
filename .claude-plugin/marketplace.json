@@ -1,0 +1,13 @@
+{
+  "name": "groundseo",
+  "owner": {
+    "name": "groundseo contributors"
+  },
+  "plugins": [
+    {
+      "name": "groundseo",
+      "source": "./",
+      "description": "SEO checks and fixing workflows grounded in Google Search Central documentation (unofficial)."
+    }
+  ]
+}

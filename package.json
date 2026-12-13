@@ -1,0 +1,41 @@
+{
+  "name": "groundseo",
+  "version": "0.1.0",
+  "description": "SEO MCP server and agent skills grounded in Google Search Central documentation. Unofficial.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "groundseo": "dist/groundseo.mjs"
+  },
+  "files": [
+    "dist",
+    "knowledge",
+    "skills",
+    ".claude-plugin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "pnpm typecheck && pnpm build && pnpm test"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
