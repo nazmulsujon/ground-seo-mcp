@@ -9,5 +9,6 @@
       "source": "./",
       "description": "SEO checks and fixing workflows grounded in Google Search Central documentation (unofficial)."
     }
-  ]
+  ],
+  "description": "SEO checks and fixing workflows grounded in Google's documentation (unofficial)."
 }

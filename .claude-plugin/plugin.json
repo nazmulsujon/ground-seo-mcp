@@ -10,5 +10,8 @@
         "${CLAUDE_PLUGIN_ROOT}/dist/groundseo.mjs"
       ]
     }
+  },
+  "author": {
+    "name": "groundseo contributors"
   }
 }
