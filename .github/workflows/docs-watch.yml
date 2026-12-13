@@ -1,0 +1,31 @@
+name: Documentation watch
+on:
+  schedule:
+    # The 1st of every month, 06:00 UTC. Change this line for another interval.
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/watch-docs.mjs report.md
+      - name: Open or update the issue
+        if: hashFiles('report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s report.md ] || exit 0
+          gh label create docs-watch --description "Documentation changed" --color FBCA04 2>/dev/null || true
+          number=$(gh issue list --label docs-watch --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "Google documentation changed" --label docs-watch --body-file report.md
+          fi

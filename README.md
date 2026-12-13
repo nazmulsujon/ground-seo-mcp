@@ -209,12 +209,11 @@ node dist/groundseo.mjs updates
 - Site move and redirect mapping
 - Deeper image and video checks
 - Search Console connection with your own login
-- Watching the documentation for changes
 - npm release
 
 ## Staying current
 
-Rules and notes reflect the documentation as read on **13 December 2026**. `check_updates` reads live data. `node scripts/check-sources.mjs` confirms every cited page still exists.
+Rules and notes reflect the documentation as read on **13 December 2026**. `check_updates` reads live data. Once a month a [GitHub job](.github/workflows/docs-watch.yml) compares the documentation pages with the dates we recorded and opens an issue when something changed. A person then reads the change and updates the rules; nothing is rewritten automatically.
 
 ## Contributing
 
