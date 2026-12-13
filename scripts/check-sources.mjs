@@ -13,4 +13,5 @@ for (const url of urls) {
   }
 }
 console.log(`${urls.size} sources checked, ${bad} not 200`);
-process.exitCode = bad ? 1 : 0;
+// Exit at once: kept-alive connections would otherwise hold the process open.
+process.exit(bad ? 1 : 0);

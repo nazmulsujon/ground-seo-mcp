@@ -11,6 +11,40 @@ description: "Check a website against Google's spam policies and fix what breaks
 4. Ask for Search Console > Manual actions and Security issues. A manual action is certain; a traffic drop near a spam update is not proof.
 5. Report: clear breaches, risks, checked and clean, not checked. Never declare a site safe or penalised from these signals alone.
 6. Do not recommend a disavow unless there is a manual action or a clear pattern of bought links, and never submit one without an explicit request.
+7. Work through the four evidence areas below and give the report in the format under "Output".
+
+## Evidence areas
+Counts (of articles or backlinks) say little. Ask what was added and why it helps a customer. The questions here are review practice; only cite Google for what a source or `search_guidance` supports.
+
+**A. Location and service-area pages**
+- List the pages added or changed, with dates (repository history, CMS dates, sitemap `lastmod`; ask if none is reliable).
+- Does each have real local detail (areas, work done there, local information), or only a swapped city name?
+- Are jobs really done in that area shown? Ask; never invent them.
+- Red flag: pages that differ only by city name, with nothing local of their own.
+
+**B. Articles (the last five)**
+- Who checked the facts? Which real customer question does each answer?
+- Does it come from how the business handles the work? AI help is acceptable; generic generated text is not.
+- Red flag: published for volume, with no fact check and no customer question.
+
+**C. Backlinks**
+- The exact linking pages (not domain counts), how each link was earned, and whether money or goods changed hands. Take them from Search Console or the owner's records.
+- Paid links are link spam when they pass ranking credit; with `rel="sponsored"` or `nofollow` they are allowed.
+- Red flag: links nobody can explain, or paid placements presented as earned.
+
+**D. Search Console, before and after**
+- Compare the same main service pages before and after the update's dates (from `check_updates`), not only site totals.
+- Set what changed on the site, and when, beside the numbers, and look at changed pages first.
+- Red flag: a conclusion drawn from a traffic graph with no dated record of changes.
+
+## Output
+For each area A to D: **Status** (OK, Risk, Spam pattern found, or Not checked), **Evidence** (the pages, articles or links), and **Question** to ask whoever handles the website.
+
+End with two things the owner can keep:
+1. A change record: what was added or changed, when, by whom.
+2. A one-page checklist to send to their SEO provider.
+
+If the user agrees, save the report as a dated file, so a later traffic change can be traced. Never mark an area OK without evidence: use Not checked.
 
 ## Fix
 1. Show the findings and the planned changes first. Edit only when the user asked for fixes or agrees.

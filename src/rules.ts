@@ -57,7 +57,7 @@ export const RULES = {
   'soft-404': rule('recommended', 'Missing pages return 200 (soft 404)', `${C}/troubleshooting/http-status-codes`,
     'A page that says "not found" with status 200 wastes crawling and may be indexed.',
     'Return 404 or 410 for URLs that do not exist.'),
-  'page-too-large': rule('required', 'HTML is larger than Googlebot reads', `${C}/crawlers-fetchers/google-common-crawlers`,
+  'page-too-large': rule('required', 'HTML is larger than Googlebot reads', `${S}/crawling-indexing/googlebot`,
     'Googlebot for Search reads the first 2MB of a file.',
     'Reduce inline scripts, styles and data in the HTML.'),
   'js-rendered': rule('observation', 'Little text in the server HTML', `${S}/crawling-indexing/javascript/javascript-seo-basics`,
