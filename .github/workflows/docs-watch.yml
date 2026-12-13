@@ -1,8 +1,8 @@
 name: Documentation watch
 on:
   schedule:
-    # The 1st of every month, 06:00 UTC. Change this line for another interval.
-    - cron: '0 6 1 * *'
+    # Every Monday, 06:00 UTC. Change this line for another interval.
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 permissions:
   contents: read

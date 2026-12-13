@@ -12,7 +12,7 @@ Before adding features, check for changes since `DOCS_READ` in `src/rules.ts`:
 For each change: re-read the page, update `src/rules.ts`, `knowledge/` and any affected skill,
 then bump `DOCS_READ`, the version and `CHANGELOG.md`. Run `node scripts/check-sources.mjs`.
 
-A GitHub job (`.github/workflows/docs-watch.yml`) checks monthly and opens an issue labelled `docs-watch`.
+A GitHub job (`.github/workflows/docs-watch.yml`) checks weekly and opens an issue labelled `docs-watch`.
 After handling it: add new pages to `docs/watched-pages.json`, run `node scripts/watch-docs.mjs --accept`, commit.
 
 ## Working here

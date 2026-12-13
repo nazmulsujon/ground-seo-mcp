@@ -213,7 +213,7 @@ node dist/groundseo.mjs updates
 
 ## Staying current
 
-Rules and notes reflect the documentation as read on **13 December 2026**. `check_updates` reads live data. Once a month a [GitHub job](.github/workflows/docs-watch.yml) compares the documentation pages with the dates we recorded and opens an issue when something changed. A person then reads the change and updates the rules; nothing is rewritten automatically.
+Rules and notes reflect the documentation as read on **13 December 2026**. `check_updates` reads live data. Every Monday a [GitHub job](.github/workflows/docs-watch.yml) compares the documentation pages with the dates we recorded and opens an issue when something changed. A person then reads the change and updates the rules; nothing is rewritten automatically.
 
 ## Contributing
 
