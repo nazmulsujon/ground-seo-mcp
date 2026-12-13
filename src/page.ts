@@ -3,6 +3,7 @@ import { add, newReport, quote, type Report } from './findings.ts';
 import { fetchUrl, type Fetched } from './net.ts';
 import { blockedBy, parseRobots, type Robots } from './robots.ts';
 import { checkJsonLd } from './schema.ts';
+import { dominantScript } from './script.ts';
 
 export interface PageData {
   url: string;
@@ -181,6 +182,11 @@ export function analyzePage(response: Fetched, report: Report, robots?: Robots):
   const tokens = words(data.text);
   if (tokens.length < 50 && scripts) add(report, 'js-rendered', url, `${tokens.length} words in the server HTML`);
   if (!headings) add(report, 'h1-missing', url);
+  const titleScript = dominantScript(data.title);
+  const bodyScript = dominantScript(data.text);
+  if (titleScript && bodyScript && titleScript !== bodyScript) {
+    add(report, 'lang-title-mismatch', url, `title is ${titleScript}, text is ${bodyScript}`);
+  }
 
   const grams = new Map<string, number>();
   for (let i = 0; i + 3 <= tokens.length; i++) {

@@ -30,13 +30,16 @@ documentation. Unofficial; not affiliated with or endorsed by Google.
 | `check_crawl` | URL | robots.txt, sitemap, redirect chain, soft 404 |
 | `check_schema` | URL or JSON-LD | Required properties per rich result type, retired types, self-serving reviews |
 | `audit_site` | URL, limit | Samples sitemap URLs: duplicate titles/descriptions, near-duplicate pages (doorway risk), broken URLs |
+| `check_speed` | URL | Core Web Vitals and lab suggestions from PageSpeed Insights |
+| `check_languages` | URL | Language versions of a page |
+| `analyze_search_data` | CSV | Search Console export analysis |
 | `search_guidance` | query | Rules and notes that match, with sources |
 | `check_updates` | — | Ranking updates from the Google Search Status Dashboard |
 
 ## Skills (v0.1)
 
 `page-audit`, `site-audit`, `crawl-fix`, `schema-fix`, `spam-check`, `local-seo`, `content-review`, `ai-search`,
-`google-updates`.
+`google-updates`, `page-speed`, `search-console`, `multilingual`.
 
 ## Safety
 

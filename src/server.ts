@@ -4,10 +4,13 @@ import { z } from 'zod';
 import { checkCrawl } from './crawl.ts';
 import { newReport, render } from './findings.ts';
 import { searchGuidance } from './knowledge.ts';
+import { checkLanguages } from './languages.ts';
 import { auditPage } from './page.ts';
 import { checkJsonLd } from './schema.ts';
 import { auditSite } from './site.ts';
+import { analyzeSearchData } from './searchdata.ts';
 import { checkSpam } from './spam.ts';
+import { checkSpeed } from './speed.ts';
 import { checkUpdates } from './updates.ts';
 
 export async function checkSchema(input: { url?: string; jsonld?: string }): Promise<string> {
@@ -85,6 +88,36 @@ export async function serve(): Promise<void> {
       annotations: readOnly,
     },
     (input) => run(() => checkSchema(input)),
+  );
+  server.registerTool(
+    'check_speed',
+    {
+      description: 'Core Web Vitals (real users) and lab suggestions from PageSpeed Insights. Sends the URL to Google. Needs a public URL and usually PAGESPEED_API_KEY.',
+      inputSchema: { url, strategy: z.enum(['mobile', 'desktop']).optional() },
+      annotations: readOnly,
+    },
+    ({ url, strategy }) => run(() => checkSpeed(url, strategy)),
+  );
+  server.registerTool(
+    'check_languages',
+    {
+      description: 'Check a multilingual page and its language versions: hreflang, return links, canonicals, language redirects, untranslated text.',
+      inputSchema: { url },
+      annotations: readOnly,
+    },
+    ({ url }) => run(() => checkLanguages(url)),
+  );
+  server.registerTool(
+    'analyze_search_data',
+    {
+      description: 'Find opportunities and losses in a Search Console performance export (queries or pages). Columns: name, clicks, impressions, CTR, position.',
+      inputSchema: {
+        current: z.string().max(5_000_000).describe('CSV text, or a path to a .csv file'),
+        previous: z.string().max(5_000_000).optional().describe('Earlier period of equal length, to compare'),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    ({ current, previous }) => run(() => analyzeSearchData(current, previous)),
   );
   server.registerTool(
     'search_guidance',

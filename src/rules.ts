@@ -157,6 +157,34 @@ export const RULES = {
     'Lists of phone numbers or blocks of places and keywords are keyword stuffing.',
     'Keep one clear contact line and write about the places you really serve.'),
 
+  // Speed
+  'cwv-lcp': rule('recommended', 'Largest Contentful Paint is slow', `${S}/appearance/core-web-vitals`,
+    'Core Web Vitals are used by ranking systems; good LCP is 2.5 s or less.',
+    'Speed up the server, preload the main image, do not lazy-load it, and cut render-blocking files.'),
+  'cwv-inp': rule('recommended', 'Interaction to Next Paint is slow', `${S}/appearance/core-web-vitals`,
+    'Core Web Vitals are used by ranking systems; good INP is 200 ms or less.',
+    'Reduce and split JavaScript, especially third-party scripts.'),
+  'cwv-cls': rule('recommended', 'Layout shifts too much', `${S}/appearance/core-web-vitals`,
+    'Core Web Vitals are used by ranking systems; good CLS is 0.1 or less.',
+    'Give images, embeds and ads fixed sizes; do not push content down after load.'),
+  'speed-lab': rule('observation', 'Lab suggestions from Lighthouse', `${S}/appearance/page-experience`,
+    'A lab run points at causes; it is not what ranking measures.',
+    'Work on these where a real-user value is poor.'),
+
+  // Languages
+  'lang-title-mismatch': rule('recommended', 'Title is in a different script from the page', `${S}/appearance/title-link`,
+    'The title should be in the language and script of the main content.',
+    'Write the title in the language of the page.'),
+  'lang-auto-redirect': rule('recommended', 'Redirects by browser language', `${S}/specialty/international/managing-multi-regional-sites`,
+    'Googlebot sends no language preference and may never see the other versions.',
+    'Let every version keep its URL and offer visible language links.'),
+  'lang-canonical-cross': rule('required', 'Language version canonicalises elsewhere', `${S}/specialty/international/localized-versions`,
+    'A canonical pointing away, often to another language, removes this version from hreflang.',
+    'Make each language version canonical to itself.'),
+  'lang-not-translated': rule('observation', 'Language versions have nearly the same text', `${S}/specialty/international/managing-multi-regional-sites`,
+    'Versions whose main content is not translated are treated as duplicates.',
+    'Translate the main content, not only the navigation.'),
+
   // Structured data
   'jsonld-invalid': rule('required', 'JSON-LD cannot be parsed', `${S}/appearance/structured-data/sd-policies`,
     'Broken markup is ignored.', 'Fix the JSON syntax.'),

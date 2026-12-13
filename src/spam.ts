@@ -84,7 +84,7 @@ async function compareVisitors(plain: Fetched, report: Report): Promise<void> {
   const base = visible(plain);
   for (const [name, agent] of [['Googlebot user agent', GOOGLEBOT], ['phone browser', PHONE_BROWSER]] as const) {
     try {
-      const other = await fetchUrl(plain.requestedUrl, { userAgent: agent });
+      const other = await fetchUrl(plain.requestedUrl, { headers: { 'user-agent': agent } });
       const share = similarity(base, visible(other));
       if (new URL(other.url).hostname !== new URL(plain.url).hostname) {
         add(report, 'spam-redirect', plain.url, `${name} is sent to ${other.url}`);

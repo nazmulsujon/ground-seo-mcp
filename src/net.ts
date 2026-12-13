@@ -65,7 +65,7 @@ export function parseUrl(input: string): URL {
   return url;
 }
 
-function once(url: URL, allowLoopback: boolean, userAgent: string): Promise<Omit<Fetched, 'requestedUrl' | 'url' | 'hops'>> {
+function once(url: URL, allowLoopback: boolean, extra: http.OutgoingHttpHeaders, timeoutMs: number): Promise<Omit<Fetched, 'requestedUrl' | 'url' | 'hops'>> {
   const host = url.hostname.replace(/^\[|\]$/g, '');
   if (isIP(host) && !addressAllowed(host, allowLoopback)) {
     return Promise.reject(new Error(`Refused non-public address ${host}`));
@@ -75,9 +75,9 @@ function once(url: URL, allowLoopback: boolean, userAgent: string): Promise<Omit
     const request = client.get(
       url,
       {
-        headers: { 'user-agent': userAgent, accept: '*/*', 'accept-encoding': 'gzip, deflate, br' },
+        headers: { 'user-agent': USER_AGENT, accept: '*/*', 'accept-encoding': 'gzip, deflate, br', ...extra },
         lookup: guardedLookup(allowLoopback),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(timeoutMs),
       },
       (response) => {
         const encoding = response.headers['content-encoding'];
@@ -117,13 +117,18 @@ function once(url: URL, allowLoopback: boolean, userAgent: string): Promise<Omit
 }
 
 /** GET with redirects followed by hand, so every hop is recorded and checked. */
-export async function fetchUrl(input: string, { userAgent = USER_AGENT } = {}): Promise<Fetched> {
+export interface FetchOptions {
+  headers?: http.OutgoingHttpHeaders;
+  timeoutMs?: number;
+}
+
+export async function fetchUrl(input: string, { headers = {}, timeoutMs = TIMEOUT_MS }: FetchOptions = {}): Promise<Fetched> {
   const first = parseUrl(input);
   const allowLoopback = isLoopbackName(first.hostname);
   const hops: Hop[] = [];
   let current = first;
   for (let i = 0; i <= MAX_HOPS; i++) {
-    const response = await once(current, allowLoopback, userAgent);
+    const response = await once(current, allowLoopback, headers, timeoutMs);
     const location = response.headers.location;
     if (response.status >= 300 && response.status < 400 && location) {
       hops.push({ url: current.href, status: response.status });

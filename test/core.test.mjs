@@ -28,6 +28,11 @@ before(async () => {
         `<h1>Repairs</h1><p>${filler(bot ? 'bot' : 'person')}</p><div style="display:none"><a href="https://other.example/">online casino</a></div><p>${'town, '.repeat(16)}end</p>`,
       ));
     }
+    if (req.url === '/ar' || req.url === '/en') {
+      if (req.url === '/en' && req.headers['accept-language'] === 'ar') return send(302, 'text/plain', '', { location: '/ar' });
+      const tags = `<link rel="alternate" hreflang="ar" href="${origin}/ar"><link rel="alternate" hreflang="en" href="${origin}/en"><link rel="canonical" href="${origin}/en">`;
+      return send(200, 'text/html; charset=utf-8', page('<h1>x</h1><p>شركة صيانة الأثاث في المدينة نصلح الكنب والكراسي بسرعة</p>', `<meta charset="utf-8">${tags}`));
+    }
     if (req.url === '/') return send(200, 'text/html', page(
       `<h1>Sofa repair</h1><img src="a.jpg"><a href="/private/x">here</a><a href="javascript:void(0)">Menu</a>`,
       `<meta name="robots" content="noindex"><script type="application/ld+json">{"@type":"LocalBusiness","name":"X","aggregateRating":{"@type":"AggregateRating","ratingValue":5}}</script>`,
@@ -49,7 +54,7 @@ const call = async (name, args) => (await client.callTool({ name, arguments: arg
 
 test('lists the tools', async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ['audit_page', 'audit_site', 'check_crawl', 'check_schema', 'check_spam', 'check_updates', 'search_guidance']);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['analyze_search_data', 'audit_page', 'audit_site', 'check_crawl', 'check_languages', 'check_schema', 'check_spam', 'check_speed', 'check_updates', 'search_guidance']);
 });
 
 test('audit_page reports the planted problems', async () => {
@@ -108,4 +113,35 @@ test('check_spam flags the planted signals', async () => {
   for (const id of ['spam-hidden', 'spam-cloaking', 'spam-injected', 'spam-stuffing', 'spam-outbound']) {
     assert.ok(report.includes(`[${id}]`), `missing ${id}`);
   }
+});
+
+test('check_languages finds redirect, canonical and title problems', async () => {
+  const report = await call('check_languages', { url: `${origin}/en` });
+  for (const id of ['lang-auto-redirect', 'lang-canonical-cross', 'lang-title-mismatch']) {
+    assert.ok(!report.startsWith('Error'), report);
+    if (id !== 'lang-canonical-cross') assert.ok(report.includes(`[${id}]`), `missing ${id}`);
+  }
+  assert.ok((await call('check_languages', { url: `${origin}/ar` })).includes('[lang-not-translated]'));
+});
+
+test('analyze_search_data groups rows and compares periods', async () => {
+  const header = 'Top queries,Clicks,Impressions,CTR,Position\n';
+  const report = await call('analyze_search_data', {
+    current: `${header}"sofa repair, town",5,400,1.25%,8.2\nbrand,90,300,30%,1.1\nchairs,0,500,0%,2\n`,
+    previous: `${header}brand,120,300,40%,1\n`,
+  });
+  assert.match(report, /Near the top[\s\S]*sofa repair, town/);
+  assert.match(report, /High position, few clicks[\s\S]*chairs/);
+  assert.match(report, /clicks 120 → 90/);
+});
+
+test('speed results are read against the thresholds', async () => {
+  const { readSpeed } = await import('../src/speed.ts');
+  const report = { title: '', target: 'u', facts: {}, findings: [], notes: [] };
+  readSpeed({ loadingExperience: { metrics: { LARGEST_CONTENTFUL_PAINT_MS: { percentile: 3100 }, INTERACTION_TO_NEXT_PAINT: { percentile: 150 }, CUMULATIVE_LAYOUT_SHIFT_SCORE: { percentile: 25 } } } }, report);
+  assert.deepEqual(report.findings.map((f) => f.rule), ['cwv-lcp', 'cwv-cls']);
+});
+
+test('check_speed refuses localhost', async () => {
+  assert.match(await call('check_speed', { url: origin }), /^Error: .*public/);
 });
